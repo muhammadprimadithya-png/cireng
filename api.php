@@ -92,6 +92,7 @@ try {
         json_response([
             'csrf' => $_SESSION['csrf'],
             'admin_ready' => $adminExists,
+            'setup_ready' => false,
             'authenticated' => isset($_SESSION['admin_id']),
             'products' => array_map('public_product', $rows),
         ]);

@@ -19,6 +19,21 @@ Jika password tidak bisa digunakan, reset dari Command Prompt dengan `C:\xampp\p
 
 Database SQLite dibuat di `C:\xampp\sara-private\store.sqlite`, di luar document root `htdocs`. Pastikan akun yang menjalankan Apache dapat menulis ke folder database. Untuk instalasi lain, set environment variable `SARA_DB_PATH` ke lokasi database yang dapat ditulis PHP dan tidak dapat diakses melalui web.
 
+## Deploy ke Vercel
+
+Vercel menjalankan API Node.js di `api/index.js`; API PHP dan SQLite hanya digunakan untuk XAMPP. Data Vercel memerlukan PostgreSQL persisten dan tidak diimpor dari database lokal.
+
+1. Buat database PostgreSQL terkelola (misalnya Neon) dan siapkan connection string-nya.
+2. Pada **Vercel → Project → Settings → Environment Variables**, tambahkan:
+   - `DATABASE_URL`: connection string PostgreSQL.
+   - `SESSION_SECRET`: secret acak minimal 32 karakter.
+   - `ADMIN_SETUP_KEY`: kunci setup acak minimal 32 karakter.
+3. Untuk membuat secret, jalankan `node -e "console.log(require('crypto').randomBytes(32).toString('base64url'))"` di terminal lokal. Buat nilai berbeda untuk kedua variabel rahasia, dan jangan masukkan nilainya ke repositori.
+4. Deploy ulang. Buka menu **Admin** di website; bila database belum memiliki admin dan kunci setup tersedia, formulir **Setup Admin Pertama** akan muncul. Masukkan `ADMIN_SETUP_KEY`, username, dan password minimal 6 karakter.
+5. Setup hanya dapat berhasil satu kali per database. Simpan kredensial admin dengan aman. Jika formulir tidak muncul, periksa Vercel Function Logs dan pastikan ketiga environment variables tersedia pada environment deployment yang aktif.
+
+`/api.php` diarahkan ke Node.js Function untuk mempertahankan kompatibilitas frontend. File PHP lokal dikecualikan dari deployment Vercel. Tanpa `DATABASE_URL` atau `SESSION_SECRET`, API mengembalikan error konfigurasi JSON yang eksplisit; database serverless lokal tidak digunakan.
+
 ## Fitur
 
 - Beranda, katalog produk, pencarian, detail/harga, dan keranjang.
