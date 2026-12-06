@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bakso Aci & Cireng Kuah Keju</title>
+<style>
+:root{--orange:#e87932;--orange2:#f59a50;--cream:#fff8ef;--ink:#35251d;--muted:#806f64;--green:#23845b;--line:#f0dfcf}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#fffdf9;color:var(--ink)}
+button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:12px;padding:11px 16px;font-weight:700}
+.primary{background:var(--orange);color:white}.primary:hover{background:#cf6122}.secondary{background:#fff0e2;color:#9c4d1c}.danger{background:#ffe6e2;color:#b52e20}.small{padding:7px 10px;font-size:13px}
+header{background:#fff;position:sticky;top:0;z-index:5;border-bottom:1px solid var(--line)}
+.nav{max-width:1120px;margin:auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.brand{font-weight:900;font-size:18px;display:flex;align-items:center;gap:9px}.logo{background:#ffead8;border-radius:12px;padding:9px;font-size:22px}
+nav{display:flex;gap:8px;flex-wrap:wrap}nav button{background:transparent;color:var(--ink);padding:9px 11px}nav button:hover{background:var(--cream)}
+.cart-pill{background:#fff0e2;color:#a84d16}
+main{max-width:1120px;margin:0 auto;padding:25px 20px 60px}
+.hero{background:linear-gradient(115deg,#fff0df,#ffe0c4);border-radius:25px;padding:38px;display:grid;grid-template-columns:1.2fr .8fr;gap:20px;align-items:center;overflow:hidden}
+.eyebrow{color:#a94e19;font-weight:800;text-transform:uppercase;letter-spacing:1.5px;font-size:12px}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.05;margin:12px 0}.hero p{color:#76594a;line-height:1.7;max-width:560px}
+.food-art{font-size:120px;text-align:center;filter:drop-shadow(0 15px 10px #b77b4b55)}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin:34px 0 18px}.section-head h2{margin:0;font-size:25px}.muted{color:var(--muted);font-size:14px}
+.products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.product{border:1px solid var(--line);border-radius:18px;padding:17px;background:white;display:grid;grid-template-columns:120px 1fr;gap:16px;align-items:center}
+.product-art{height:120px;border-radius:15px;background:linear-gradient(145deg,#fff1e4,#ffe0c6);display:grid;place-items:center;font-size:60px}
+.product h3{margin:0 0 7px}.product p{font-size:13px;line-height:1.5;color:var(--muted);margin:0 0 10px}.price{font-weight:900;color:#b94f18;font-size:18px}.product-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px}
+.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:20px;margin-top:18px}
+.hidden{display:none!important}.field{display:grid;gap:6px;margin:12px 0}.field label{font-size:13px;font-weight:700}.field input,.field select,.field textarea{width:100%;border:1px solid #e7d6c7;border-radius:10px;padding:11px;background:#fffdfb}.field textarea{min-height:75px;resize:vertical}
+.row{display:flex;gap:12px;flex-wrap:wrap}.row>.field{flex:1;min-width:180px}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:12px 9px;border-bottom:1px solid var(--line)}th{color:#785b49;background:#fff8f1}
+.total{display:flex;justify-content:space-between;padding:8px 0}.total.grand{font-size:19px;font-weight:900;border-top:1px solid var(--line);margin-top:8px;padding-top:14px}
+.notice{background:#f0fbf5;border:1px solid #ccebd9;color:#236447;padding:12px;border-radius:12px;font-size:14px;line-height:1.5}
+.empty{text-align:center;padding:35px;color:var(--muted)}
+.admin-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.stat{padding:17px;border-radius:14px;background:#fff4e9}.stat strong{font-size:25px;display:block;margin-top:7px}
+footer{background:#38271f;color:#fff0e5;padding:28px 20px;text-align:center;font-size:13px;line-height:1.8}
+.tag{display:inline-block;background:#fff0e2;color:#a14b1b;border-radius:30px;padding:5px 9px;font-size:11px;font-weight:800}
+.actions{display:flex;gap:6px;flex-wrap:wrap}
+@media(max-width:700px){.nav{align-items:flex-start;flex-direction:column}.hero{grid-template-columns:1fr;padding:25px}.food-art{font-size:85px}.products{grid-template-columns:1fr}.product{grid-template-columns:95px 1fr}.product-art{height:100px;font-size:48px}.admin-grid{grid-template-columns:1fr}table{font-size:12px}th,td{padding:9px 5px}}
+</style>
+</head>
+<body>
+<header><div class="nav">
+ <div class="brand"><span class="logo">🥣</span><span>Bakso Aci <span style="color:#e87932">&</span> Cireng Keju</span></div>
+ <nav>
+  <button onclick="showPage('home')">Beranda</button><button onclick="showPage('catalog')">Produk</button>
+  <button onclick="showPage('orders')">Riwayat Pesanan</button><button class="cart-pill" onclick="showPage('cart')">🛒 Keranjang (<span id="cartCount">0</span>)</button>
+  <button onclick="showPage('admin')">Admin</button>
+ </nav>
+</div></header>
+<main>
+<section id="homePage">
+ <div class="hero">
+  <div><div class="eyebrow">Camilan hangat, bikin nagih</div><h1>Enaknya bikin<br><span style="color:#d76525">mood naik!</span></h1>
+  <p>Nikmati Bakso Aci yang gurih dan Cireng Kuah Keju yang creamy. Pesan dengan mudah melalui website, lalu konfirmasi pesanan lewat WhatsApp.</p>
+  <div class="hero-actions"><button class="primary" onclick="showPage('catalog')">Lihat Produk</button><button class="secondary" onclick="chatAdmin()">Pesan via WhatsApp</button></div>
+  </div><div class="food-art">🍲 🧀</div>
+ </div>
+ <div class="section-head"><div><div class="eyebrow">Pilihan favorit</div><h2>Menu Kami</h2></div><span class="muted">Fresh by pre-order</span></div>
+ <div id="homeProducts" class="products"></div>
+ <div class="panel"><h3>📦 Cara Pemesanan</h3><p class="muted">Pilih produk → masukkan ke keranjang → isi data checkout → kirim konfirmasi pesanan melalui WhatsApp. Biaya pengantaran menyesuaikan jarak.</p><div class="notice">Informasi: Penjualan menggunakan sistem pre-order (PO). Kami merupakan reseller, sehingga produk disediakan berdasarkan pesanan.</div></div>
+</section>
+
+<section id="catalogPage" class="hidden">
+ <div class="section-head"><div><div class="eyebrow">Pilih camilan favoritmu</div><h2>Katalog Produk</h2><div class="muted">Temukan menu yang kamu inginkan.</div></div></div>
+ <div class="field"><input id="searchProduct" placeholder="Cari produk..." oninput="renderProducts()"></div>
+ <div id="catalogProducts" class="products"></div>
+</section>
+
+<section id="cartPage" class="hidden">
+ <div class="section-head"><div><div class="eyebrow">Sebelum checkout</div><h2>Keranjang Belanja</h2></div></div>
+ <div class="panel" id="cartContent"></div>
+</section>
+
+<section id="checkoutPage" class="hidden">
+ <div class="section-head"><div><div class="eyebrow">Selesaikan pesanan</div><h2>Checkout</h2></div></div>
+ <div class="panel">
+  <div id="checkoutSummary"></div>
+  <form id="checkoutForm" onsubmit="submitOrder(event)">
+   <div class="row"><div class="field"><label>Nama pelanggan</label><input id="customerName" required placeholder="Nama lengkap"></div><div class="field"><label>Nomor WhatsApp</label><input id="customerPhone" required placeholder="08xxxxxxxxxx"></div></div>
+   <div class="field"><label>Alamat pengantaran</label><textarea id="customerAddress" required placeholder="Alamat lengkap pengantaran"></textarea></div>
+   <div class="row"><div class="field"><label>Metode pengambilan</label><select id="deliveryType"><option value="Antar">Diantar</option><option value="Ambil sendiri">Ambil sendiri</option></select></div><div class="field"><label>Catatan / patokan jarak</label><input id="deliveryNote" placeholder="Contoh: sekitar 3 km dari ..."></div></div>
+   <div class="notice">Ongkos kirim belum dihitung otomatis. Biaya pengantaran akan dikonfirmasi admin sesuai jarak alamat.</div>
+   <div class="field"><label>Metode pembayaran</label><select id="paymentMethod"><option>Transfer / QRIS (konfirmasi admin)</option><option>Bayar saat menerima pesanan (konfirmasi admin)</option></select></div>
+   <button class="primary" type="submit">Buat Pesanan & Konfirmasi WhatsApp</button>
+  </form>
+ </div>
+</section>
+
+<section id="ordersPage" class="hidden">
+ <div class="section-head"><div><div class="eyebrow">Pesanan kamu</div><h2>Riwayat Pesanan</h2></div></div>
+ <div id="ordersContent" class="panel"></div>
+</section>
+
+<section id="adminPage" class="hidden">
+ <div class="section-head"><div><div class="eyebrow">Area pengelola</div><h2>Dashboard Admin</h2></div><span class="tag">Demo lokal</span></div>
+ <div id="adminLogin" class="panel">
+  <h3>Login Admin</h3><p class="muted">Masuk untuk mengelola produk dan pesanan.</p>
+  <div class="field"><label>Username</label><input id="adminUser" value="admin"></div>
+  <div class="field"><label>Password</label><input id="adminPass" type="password" placeholder="Masukkan password"></div>
+  <button class="primary" onclick="adminLogin()">Login</button><p class="muted">Akun demo: username <b>admin</b>, password <b>admin123</b>.</p>
+ </div>
+ <div id="adminDashboard" class="hidden">
+  <div class="admin-grid" id="adminStats"></div>
+  <div class="panel"><div class="section-head"><h3>Kelola Produk</h3><button class="primary small" onclick="addProduct()">+ Tambah Produk</button></div><div id="adminProducts"></div></div>
+  <div class="panel"><h3>Kelola Pesanan</h3><div id="adminOrders"></div></div>
+  <div class="panel"><h3>Laporan Penjualan</h3><div id="salesReport"></div></div>
+  <button class="secondary" onclick="adminLogout()">Keluar dari Admin</button>
+ </div>
+</section>
+</main>
+<footer>🥣 <b>Bakso Aci & Cireng Kuah Keju</b><br>Pre-order melalui WhatsApp • Pengantaran menyesuaikan jarak<br>© 2026</footer>
+<script>
+const WA_NUMBER = "6289612998025";
+const defaultProducts = [
+ {id:1,name:"Bakso Aci",price:12000,emoji:"🍲",desc:"Bakso aci dengan kuah gurih dan cita rasa pedas yang nikmat."},
+ {id:2,name:"Cireng Kuah Keju",price:15000,emoji:"🧀",desc:"Cireng kenyal dengan kuah keju creamy dan gurih."}
+];
+let products = JSON.parse(localStorage.getItem("bac_products")||"null") || defaultProducts;
+let cart = JSON.parse(localStorage.getItem("bac_cart")||"{}");
+let orders = JSON.parse(localStorage.getItem("bac_orders")||"[]");
+let isAdmin = false;
+const rupiah = n => new Intl.NumberFormat("id-ID",{style:"currency",currency:"IDR",maximumFractionDigits:0}).format(n);
+function save(){localStorage.setItem("bac_products",JSON.stringify(products));localStorage.setItem("bac_cart",JSON.stringify(cart));localStorage.setItem("bac_orders",JSON.stringify(orders));}
+function showPage(page){
+ document.querySelectorAll("main>section").forEach(s=>s.classList.add("hidden"));
+ document.getElementById(page+"Page").classList.remove("hidden");
+ if(page==="home")renderHome(); if(page==="catalog")renderProducts(); if(page==="cart")renderCart(); if(page==="checkout")renderCheckout(); if(page==="orders")renderOrders(); if(page==="admin")renderAdmin();
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+function productCard(p){return `<article class="product"><div class="product-art">${p.emoji||"🍽️"}</div><div><span class="tag">Pre-order</span><h3>${escapeHtml(p.name)}</h3><p>${escapeHtml(p.desc||"Produk pilihan kami.")}</p><div class="product-foot"><span class="price">${rupiah(p.price)}</span><button class="primary small" onclick="addToCart(${p.id})">+ Keranjang</button></div></div></article>`}
+function renderHome(){document.getElementById("homeProducts").innerHTML=products.map(productCard).join("");updateCartCount();}
+function renderProducts(){let q=(document.getElementById("searchProduct")?.value||"").toLowerCase();document.getElementById("catalogProducts").innerHTML=products.filter(p=>p.name.toLowerCase().includes(q)).map(productCard).join("")||'<div class="empty">Produk tidak ditemukan.</div>';updateCartCount();}
+function addToCart(id){cart[id]=(cart[id]||0)+1;save();updateCartCount();alert("Produk berhasil ditambahkan ke keranjang.");}
+function updateCartCount(){document.getElementById("cartCount").textContent=Object.values(cart).reduce((a,b)=>a+b,0);}
+function cartItems(){return Object.entries(cart).map(([id,qty])=>({p:products.find(p=>p.id==id),qty})).filter(x=>x.p)}
+function renderCart(){
+ let items=cartItems(), el=document.getElementById("cartContent");
+ if(!items.length){el.innerHTML='<div class="empty">Keranjang masih kosong.<br><br><button class="primary" onclick="showPage(\\'catalog\\')">Pilih Produk</button></div>';return}
+ let total=items.reduce((s,x)=>s+x.p.price*x.qty,0);
+ el.innerHTML=`<table><thead><tr><th>Produk</th><th>Harga</th><th>Jumlah</th><th>Subtotal</th><th></th></tr></thead><tbody>${items.map(x=>`<tr><td>${escapeHtml(x.p.name)}</td><td>${rupiah(x.p.price)}</td><td><div class="actions"><button class="secondary small" onclick="changeQty(${x.p.id},-1)">−</button><b>${x.qty}</b><button class="secondary small" onclick="changeQty(${x.p.id},1)">+</button></div></td><td>${rupiah(x.p.price*x.qty)}</td><td><button class="danger small" onclick="removeCart(${x.p.id})">Hapus</button></td></tr>`).join("")}</tbody></table><div class="total grand"><span>Total Produk</span><span>${rupiah(total)}</span></div><p class="muted">Ongkos kirim dikonfirmasi admin sesuai jarak.</p><button class="primary" onclick="showPage('checkout')">Lanjut Checkout</button>`;
+}
+function changeQty(id,n){cart[id]=(cart[id]||0)+n;if(cart[id]<=0)delete cart[id];save();renderCart();updateCartCount();}
+function removeCart(id){delete cart[id];save();renderCart();updateCartCount();}
+function renderCheckout(){let items=cartItems();if(!items.length){showPage("cart");return}let total=items.reduce((s,x)=>s+x.p.price*x.qty,0);document.getElementById("checkoutSummary").innerHTML=`<h3>Ringkasan Pesanan</h3>${items.map(x=>`<div class="total"><span>${escapeHtml(x.p.name)} × ${x.qty}</span><b>${rupiah(x.p.price*x.qty)}</b></div>`).join("")}<div class="total grand"><span>Total produk</span><span>${rupiah(total)}</span></div><br>`;}
+function submitOrder(e){
+ e.preventDefault();let items=cartItems();if(!items.length)return;
+ let order={id:"PO"+Date.now().toString().slice(-7),date:new Date().toLocaleString("id-ID"),name:document.getElementById("customerName").value,phone:document.getElementById("customerPhone").value,address:document.getElementById("customerAddress").value,delivery:document.getElementById("deliveryType").value,note:document.getElementById("deliveryNote").value,payment:document.getElementById("paymentMethod").value,items:items.map(x=>({name:x.p.name,price:x.p.price,qty:x.qty})),total:items.reduce((s,x)=>s+x.p.price*x.qty,0),status:"Menunggu konfirmasi"};
+ orders.unshift(order);cart={};save();updateCartCount();
+ let message=`Halo, saya ingin konfirmasi pesanan.%0AID: ${order.id}%0ANama: ${encodeURIComponent(order.name)}%0ANo. HP: ${encodeURIComponent(order.phone)}%0AAlamat: ${encodeURIComponent(order.address)}%0APengantaran: ${encodeURIComponent(order.delivery)}%0ACatatan: ${encodeURIComponent(order.note)}%0AProduk: ${encodeURIComponent(order.items.map(i=>i.name+" x"+i.qty).join(", "))}%0ATotal produk: ${encodeURIComponent(rupiah(order.total))}%0APembayaran: ${encodeURIComponent(order.payment)}%0AMohon info ongkir sesuai jarak dan konfirmasi pesanan.`;
+ window.open(`https://wa.me/${WA_NUMBER}?text=${message}`,"_blank");
+ alert("Pesanan tersimpan di riwayat website. Silakan kirim pesan WhatsApp yang terbuka untuk konfirmasi.");
+ showPage("orders");
+}
+function renderOrders(){let el=document.getElementById("ordersContent");if(!orders.length){el.innerHTML='<div class="empty">Belum ada pesanan.</div>';return}el.innerHTML=orders.map(o=>`<div style="padding:12px 0;border-bottom:1px solid var(--line)"><div class="row" style="justify-content:space-between"><b>${o.id}</b><span class="tag">${escapeHtml(o.status)}</span></div><div class="muted">${o.date} • ${escapeHtml(o.name)}</div><p>${o.items.map(i=>`${escapeHtml(i.name)} × ${i.qty}`).join(", ")}</p><b>${rupiah(o.total)}</b></div>`).join("");}
+function adminLogin(){if(document.getElementById("adminUser").value==="admin"&&document.getElementById("adminPass").value==="admin123"){isAdmin=true;renderAdmin()}else alert("Username atau password salah.");}
+function adminLogout(){isAdmin=false;renderAdmin();}
+function renderAdmin(){
+ document.getElementById("adminLogin").classList.toggle("hidden",isAdmin);document.getElementById("adminDashboard").classList.toggle("hidden",!isAdmin);if(!isAdmin)return;
+ let revenue=orders.reduce((s,o)=>s+o.total,0);
+ document.getElementById("adminStats").innerHTML=`<div class="stat">Jumlah Produk<strong>${products.length}</strong></div><div class="stat">Jumlah Pesanan<strong>${orders.length}</strong></div><div class="stat">Total Penjualan<strong>${rupiah(revenue)}</strong></div>`;
+ document.getElementById("adminProducts").innerHTML=`<table><tr><th>Produk</th><th>Harga</th><th>Aksi</th></tr>${products.map(p=>`<tr><td>${escapeHtml(p.name)}</td><td>${rupiah(p.price)}</td><td class="actions"><button class="secondary small" onclick="editProduct(${p.id})">Edit</button><button class="danger small" onclick="deleteProduct(${p.id})">Hapus</button></td></tr>`).join("")}</table>`;
+ document.getElementById("adminOrders").innerHTML=orders.length?`<table><tr><th>ID / Pelanggan</th><th>Pesanan</th><th>Total</th><th>Status</th></tr>${orders.map(o=>`<tr><td>${o.id}<br>${escapeHtml(o.name)}</td><td>${o.items.map(i=>escapeHtml(i.name)+" ×"+i.qty).join("<br>")}</td><td>${rupiah(o.total)}</td><td><select onchange="updateStatus('${o.id}',this.value)">${["Menunggu konfirmasi","Diproses","Dikirim","Selesai","Dibatalkan"].map(s=>`<option ${o.status===s?"selected":""}>${s}</option>`).join("")}</select></td></tr>`).join("")}</table>`:'<div class="empty">Belum ada pesanan masuk.</div>';
+ document.getElementById("salesReport").innerHTML=`<div class="total"><span>Total transaksi tercatat</span><b>${orders.length}</b></div><div class="total"><span>Total nilai penjualan</span><b>${rupiah(revenue)}</b></div><p class="muted">Laporan dihitung dari pesanan yang tersimpan pada browser ini.</p>`;
+}
+function addProduct(){let name=prompt("Nama produk:");if(!name)return;let price=Number(prompt("Harga produk (angka saja):"));if(!price||price<1)return alert("Harga tidak valid.");let desc=prompt("Deskripsi produk:")||"Produk pilihan kami.";products.push({id:Date.now(),name,price,emoji:"🍽️",desc});save();renderAdmin();}
+function editProduct(id){let p=products.find(x=>x.id===id);let name=prompt("Nama produk:",p.name);if(!name)return;let price=Number(prompt("Harga:",p.price));if(!price)return;p.name=name;p.price=price;save();renderAdmin();}
+function deleteProduct(id){if(!confirm("Hapus produk ini?"))return;products=products.filter(p=>p.id!==id);delete cart[id];save();renderAdmin();}
+function updateStatus(id,status){let o=orders.find(x=>x.id===id);if(o)o.status=status;save();renderAdmin();renderOrders();}
+function chatAdmin(){window.open("https://wa.me/"+WA_NUMBER+"?text="+encodeURIComponent("Halo, saya ingin bertanya tentang Bakso Aci dan Cireng Kuah Keju."),"_blank");}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+renderHome();
+</script>
+</body>
+</html>
