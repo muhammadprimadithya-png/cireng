@@ -1,0 +1,26 @@
+WEBSITE BAKSO ACI & CIRENG KUAH KEJU
+
+CARA MENJALANKAN
+1. Ekstrak file ZIP.
+2. Buka folder website_bakso_aci_cireng.
+3. Klik dua kali index.html, atau buka folder di Visual Studio Code lalu jalankan dengan ekstensi Live Server.
+4. Website berjalan di browser. Tidak perlu database/server untuk versi demo ini.
+
+FITUR
+- Beranda dan katalog dua produk.
+- Pencarian produk.
+- Keranjang belanja dan pengubahan jumlah produk.
+- Checkout dengan data pelanggan, alamat, metode pengantaran, dan catatan jarak.
+- Pesanan tersimpan pada browser (localStorage).
+- Konfirmasi pesanan melalui WhatsApp ke 089612998025.
+- Login admin demo, kelola produk, ubah status pesanan, dan ringkasan penjualan.
+
+LOGIN ADMIN DEMO
+Username: admin
+Password: admin123
+
+CATATAN PENTING
+- Ini adalah prototipe front-end untuk demonstrasi tugas. Data tersimpan di browser/perangkat yang digunakan, belum memakai database online dan belum aman untuk transaksi produksi.
+- Ongkos kirim tidak dihitung otomatis; admin mengonfirmasi berdasarkan jarak.
+- Pembayaran masih berupa pilihan/konfirmasi manual.
+- Ganti nomor WhatsApp pada konstanta WA_NUMBER di index.html jika diperlukan.

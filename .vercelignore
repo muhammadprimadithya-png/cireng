@@ -1,5 +1,13 @@
+<<<<<<< HEAD
 .htaccess
 api.php
 bootstrap.php
 setup.php
 reset-admin.php
+=======
+.htaccess
+api.php
+bootstrap.php
+setup.php
+reset-admin.php
+>>>>>>> a2a2e658ab561ed9170bb17c07c01bfe9de0591e

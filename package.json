@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 {
   "name": "sara-storefront",
   "private": true,
@@ -11,3 +12,18 @@
     "sharp": "^0.35.6"
   }
 }
+=======
+{
+  "name": "sara-storefront",
+  "private": true,
+  "version": "1.0.0",
+  "engines": {
+    "node": ">=20.9.0"
+  },
+  "dependencies": {
+    "formidable": "^3.5.4",
+    "pg": "^8.16.3",
+    "sharp": "^0.35.6"
+  }
+}
+>>>>>>> a2a2e658ab561ed9170bb17c07c01bfe9de0591e
