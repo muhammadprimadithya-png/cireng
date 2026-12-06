@@ -1,0 +1,13 @@
+{
+  "name": "sara-storefront",
+  "private": true,
+  "version": "1.0.0",
+  "engines": {
+    "node": ">=20.9.0"
+  },
+  "dependencies": {
+    "formidable": "^3.5.4",
+    "pg": "^8.16.3",
+    "sharp": "^0.35.6"
+  }
+}
